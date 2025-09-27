@@ -1,0 +1,20 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/isbn13"
+
+if ARGV.empty?
+  puts "Usage: #{$PROGRAM_NAME} <12-digit ISBN prefix> [--check-digit-only]"
+  exit 1
+end
+
+prefix = ARGV[0]
+check_digit_only = ARGV.include?("--check-digit-only")
+
+begin
+  result = ISBN13.compute(prefix, check_digit_only: check_digit_only)
+  puts result
+rescue ISBN13::Error => e
+  warn "Error: #{e.message}"
+  exit 1
+end
